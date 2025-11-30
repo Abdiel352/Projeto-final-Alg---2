@@ -29,171 +29,123 @@ void menuCadastro(Contato *agenda, int *quantidade)
         {
         case 1:
             printf("=== Cadastrar Pessoa ===\n");
-            if (*quantidade <= 100)
+            if (*quantidade >= 100)
             {
-                while (!dadosValidos)
-                {
-                    printf("Digite o nome: ");
-                    scanf("%30s", agenda[*quantidade].nome);
-                    if (verificarNome(agenda[*quantidade].nome, agenda, *quantidade))
-                    {
-                        dadosValidos = true;
-                    }
-                    else
-                    {
-                        printf("Nome invalido. O nome deve ter pelo menos 2 caracteres.\n");
-                    }
-                }
-
-                dadosValidos = false;
-                while (!dadosValidos)
-                {
-                    printf("Digite a data de nascimento: ");
-                    scanf("%10s", agenda[*quantidade].nascimento);
-                    if (validarNascimento(&agenda[*quantidade]))
-                    {
-                        dadosValidos = true;
-                    }
-                    else
-                    {
-                        printf("Data de nascimento invalida! Use o formato DD/MM/AAAA\n");
-                    }
-                }
-
-                dadosValidos = false;
-                while (!dadosValidos)
-                {
-                    printf("Digite o CPF: ");
-                    scanf("%11s", agenda[*quantidade].cpf);
-                    if (validarCpf(&agenda[*quantidade]))
-                    {
-                        dadosValidos = true;
-                    }
-                    else
-                    {
-                        printf("CPF Invalido. Digite novamente.\n");
-                    }
-                }
-
-                dadosValidos = false;
-                while (!dadosValidos)
-                {
-                    printf("Digite o email: ");
-                    scanf("%30s", agenda[*quantidade].email);
-                    if (verificarEmailExistente(&agenda[*quantidade]))
-                    {
-                        dadosValidos = true;
-                    }
-                    else
-                    {
-                        printf("E-mail Invalido. Deve conter @ e ter pelo menos 10 caracteres.\n");
-                    }
-                }
-
-                (*quantidade)++;
-                printf("Contato cadastrado com sucesso!\n");
-            }
-            else if (*quantidade > 100)
-            {
-                Contato *temp = realloc(agenda, sizeof(Contato) * (*quantidade + 1));
-                if (temp == NULL)
-                {
-                    printf("Erro ao alocar memoria!\n");
-                    return;
-                }
-                agenda = temp;
-
-                while (!dadosValidos)
-                {
-                    printf("Digite o nome: ");
-                    scanf("%30s", agenda[*quantidade].nome);
-                    if (verificarNome(agenda[*quantidade].nome, agenda, *quantidade))
-                    {
-                        dadosValidos = true;
-                    }
-                    else
-                    {
-                        printf("Nome invalido. O nome deve ter pelo menos 2 caracteres.\n");
-                    }
-                }
-                dadosValidos = false;
-                while (!dadosValidos)
-                {
-                    printf("Digite a data de nascimento: ");
-                    scanf("%10s", agenda[*quantidade].nascimento);
-                    if (validarNascimento(&agenda[*quantidade]))
-                    {
-                        dadosValidos = true;
-                    }
-                    else
-                    {
-                        printf("Data de nascimento invalida! Use o formato DD/MM/AAAA\n");
-                    }
-                }
-
-                dadosValidos = false;
-                while (!dadosValidos)
-                {
-                    printf("Digite o CPF: ");
-                    scanf("%11s", agenda[*quantidade].cpf);
-                    if (validarCpf(&agenda[*quantidade]))
-                    {
-                        dadosValidos = true;
-                    }
-                    else
-                    {
-                        printf("CPF Invalido. Digite novamente.\n");
-                    }
-                }
-
-                dadosValidos = false;
-                while (!dadosValidos)
-                {
-                    printf("Digite o email: ");
-                    scanf("%30s", agenda[*quantidade].email);
-                    if (verificarEmailExistente(&agenda[*quantidade]))
-                    {
-                        dadosValidos = true;
-                    }
-                    else
-                    {
-                        printf("E-mail Invalido. Deve conter @ e ter pelo menos 10 caracteres.\n");
-                    }
-                }
-
-                (*quantidade)++;
-                printf("Contato cadastrado com sucesso!\n");
+                printf("Agenda cheia! Nao e possivel cadastrar mais contatos.\n");
+                break;
             }
 
-            printf("Deseja cadastrar um telefone para esta pessoa? (S/N): ");
+            while (!dadosValidos)
+            {
+                printf("Digite o nome: ");
+                scanf("%30s", agenda[*quantidade].nome);
+                if (verificarNome(agenda[*quantidade].nome, agenda, *quantidade))
+                {
+                    dadosValidos = true;
+                }
+                else
+                {
+                    printf("Nome invalido. O nome deve ter pelo menos 2 caracteres.\n");
+                }
+            }
+
+            dadosValidos = false;
+            while (!dadosValidos)
+            {
+                printf("Digite a data de nascimento: ");
+                scanf("%10s", agenda[*quantidade].nascimento);
+                if (validarNascimento(&agenda[*quantidade]))
+                {
+                    dadosValidos = true;
+                }
+                else
+                {
+                    printf("Data de nascimento invalida! Use o formato DD/MM/AAAA\n");
+                }
+            }
+
+            dadosValidos = false;
+            while (!dadosValidos)
+            {
+                printf("Digite o CPF: ");
+                scanf("%11s", agenda[*quantidade].cpf);
+                if (validarCpf(&agenda[*quantidade]))
+                {
+                    dadosValidos = true;
+                }
+                else
+                {
+                    printf("CPF Invalido. Digite novamente.\n");
+                }
+            }
+
+            dadosValidos = false;
+            while (!dadosValidos)
+            {
+                printf("Digite o email: ");
+                scanf("%30s", agenda[*quantidade].email);
+                if (verificarEmailExistente(&agenda[*quantidade]))
+                {
+                    dadosValidos = true;
+                }
+                else
+                {
+                    printf("E-mail Invalido. Deve conter @ e ter pelo menos 10 caracteres.\n");
+                }
+            }
+
+            agenda[*quantidade].telefones = NULL;
+            agenda[*quantidade].num_telefones = 0;
+
+            (*quantidade)++;
+            dadosValidos = false;
+            char novoTelefone[12];
+            while (!dadosValidos)
+            {
+                printf("Digite o telefone: ");
+                scanf("%11s", novoTelefone);
+                if (verificarTelefoneExistente(novoTelefone))
+                {
+                    adicionarTelefone(&agenda[*quantidade - 1], novoTelefone);
+                    printf("Telefone cadastrado com sucesso!\n");
+                    dadosValidos = true;
+                }
+                else
+                {
+                    printf("Telefone invalido. Deve ter 10 ou 11 digitos.\n");
+                }
+            }
+
             char resposta;
-            scanf(" %c", &resposta);
-
-            agenda[*quantidade - 1].telefones = NULL;
-            agenda[*quantidade - 1].num_telefones = 0;
-
-            if (resposta == 'S' || resposta == 's')
+            do
             {
-                dadosValidos = false;
-                char novoTelefone[12];
-                while (!dadosValidos)
+                printf("\nDeseja cadastrar mais um telefone? (S/N): ");
+                scanf(" %c", &resposta);
+
+                if (resposta == 'S' || resposta == 's')
                 {
-                    printf("Digite o telefone: ");
-                    scanf("%11s", novoTelefone);
-                    if (verificarTelefoneExistente(novoTelefone))
+                    dadosValidos = false;
+                    while (!dadosValidos)
                     {
-                        adicionarTelefone(&agenda[*quantidade - 1], novoTelefone);
-                        printf("Telefone cadastrado com sucesso!\n");
-                        dadosValidos = true;
-                    }
-                    else
-                    {
-                        printf("Telefone invalido. Deve ter 10 ou 11 digitos.\n");
+                        printf("Digite o telefone: ");
+                        scanf("%11s", novoTelefone);
+                        if (verificarTelefoneExistente(novoTelefone))
+                        {
+                            adicionarTelefone(&agenda[*quantidade - 1], novoTelefone);
+                            printf("Telefone cadastrado com sucesso!\n");
+                            dadosValidos = true;
+                        }
+                        else
+                        {
+                            printf("Telefone invalido. Deve ter 10 ou 11 digitos.\n");
+                        }
                     }
                 }
-            }
+            } while (resposta == 'S' || resposta == 's');
+
             agenda[*quantidade - 1].id = *quantidade - 1;
             salvarContatos(agenda, *quantidade);
+            printf("Pessoa cadastrada com sucesso!\n");
             break;
 
         case 2:
